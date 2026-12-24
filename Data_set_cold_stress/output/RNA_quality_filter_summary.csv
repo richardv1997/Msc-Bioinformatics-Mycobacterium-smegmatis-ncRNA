@@ -1,0 +1,5 @@
+"Dataset","Original_UTR","Filtered_UTR","Removed_UTR","UTR_reduction_pct","Original_sRNA","Filtered_sRNA","Removed_sRNA"
+"H24vsH0 relaxed",4402,1662,2740,62.24,0,0,0
+"H24vsH0 stringent",4355,1668,2687,61.7,4,3,1
+"H5vsH0",4402,1667,2735,62.13,0,0,0
+"H5vsH2",4291,1588,2703,62.99,7,7,0

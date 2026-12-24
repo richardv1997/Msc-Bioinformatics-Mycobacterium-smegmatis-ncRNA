@@ -1,0 +1,13 @@
+parameter scout run: 2026-11-19 22:36:32
+R 4.5.2
+bam_location    = .
+annotation      = genomic.gff
+annotation_file = genomic.gff
+bam_files       = SRR24658673.sorted.bam, SRR24658674.sorted.bam, SRR24658675.sorted.bam, SRR24658679.sorted.bam, SRR24658680.sorted.bam, SRR24658681.sorted.bam
+n_bam           = 6
+paired_end      = TRUE
+strandedness    = stranded
+coverage_model  = fragment
+mapqFilter      = 10
+elapsed_min     = 1.22
+label           = Parameter scout

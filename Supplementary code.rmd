@@ -1,0 +1,136 @@
+---
+title: "Supplementary code"
+author: "richard"
+date: "2026-10-09"
+output: html_document
+---
+
+```{bash }
+# This rmd notebook stores the code written in bash and used on hermes from raw reads to QC to BAM file
+
+```
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{bash }
+# File name: run.fastq.sh
+
+# Takes your raw sequencing reads, removes low-quality bases and adapter sequences where detected, and saves cleaned FASTQ files plus quality-control reports.
+#!/bin/bash
+
+THREADS=8
+
+mkdir -p trimmed_fastq
+mkdir -p fastp_reports
+
+for R1 in *_1.fastq.gz
+do
+	SAMPLE=${R1%_1.fastq.gz}
+	R2=${SAMPLE}_2.fastq.gz
+
+	if [[ ! -f "$R2" ]]; then
+		echo "mate file missing for $SAMPLE"
+		continue
+	fi
+
+	echo "Processing $SAMPLE..."
+
+	fastp \
+		-i "$R1" \
+		-I "$R2" \
+		-o trimmed_fastq/${SAMPLE}_1.trimmed.fastq.gz \
+		-O trimmed_fastq/${SAMPLE}_2.trimmed.fastq.gz \
+		--detect_adapter_for_pe \
+		--cut_front \
+		--cut_tail \
+		--cut_window_size 4 \
+		--cut_mean_quality 20 \
+		--length_required 30 \
+		-w $THREADS \
+		--html fastp_reports/${SAMPLE}.html \
+		--json fastp_reports/${SAMPLE}.json
+	done
+	echo "ALL samples finished"
+
+```
+
+```{bash }
+# File name: run_bam.sh
+
+#!/bin/bash
+
+for sam in*.sam
+do
+	base="${sam%.sam}"
+	echo "=== Processing ${base} =="
+
+	samtools sort "$sam" -o "${base}.sorted.bam"
+	samtools index "${base}.sorted.bam"
+	echo "Finished ${base}"
+
+done
+
+echo "All SAM files converted successfully"
+
+
+```
+
+```{bash }
+
+# File name: run_bowtie.sh
+# Aligns your trimmed sequencing reads to a reference genome.
+#!/bin/bash
+
+for r1 in /d/user6/rvuong01/Projects/project/trimmed_fastq/*_1.trimmed.fastq.gz
+do
+	sample=$(basename "$r1" _1.trimmed.fastq.gz)
+	echo "=== Proeessing $sample ==="
+	bowtie2 \
+	-x /d/user6/rvuong01/Projects/project/genome/ncbi_dataset/data/Bowtie/ASM1500v1 \
+	-1 /d/user6/rvuong01/Projects/project/trimmed_fastq/${sample}_1.trimmed.fastq.gz \
+	-2 /d/user6/rvuong01/Projects/project/trimmed_fastq/${sample}_2.trimmed.fastq.gz \
+	-S "${sample}.sam"
+	echo "Finished $sample ==="
+done
+
+
+```
+
+```{bash }
+# File name: run_sam.sh
+# Evaluate the quality the BAM alignment files in a summary format
+#!/bin/bash
+
+mkdir -p bam
+
+for bam in *.bam; do
+	echo "processing $bam..."
+	samtools flagstat $bam > bam/${bam%.bam}_flagstats.txt
+done
+
+echo -e "Sample\tTotal_reads\tMapped\tMap_%\tProperly_Paired_%" > bam/flagstat_summary.txt
+
+for bam in *.bam; do
+	total=$(samtools view -c $bam 2>/dev/null)
+	mapped=$(samtools view -c -F 4 $bam 2>/dev/null)
+	proper=$(samtools view -c -f 2 $bam 2>/dev/null)
+
+	if [ ! -z "$tool" ] && [ $total -gt 0 ]; then
+		map_pct=$(echo "scale=2; $mapped/$total*100" | bc)
+		proper_pct=$(echo "scale=2; $proper/$total*100" | bc)
+		echo -e "$sample\t$total\t$mapped\t$map_pct%\t$proper_pct%" >> bam/flagstat_summzxxary.txt
+
+	fi
+done
+
+echo ""
+echo "=== Flagstat Summary ==="
+cat bam/flagstat_summary.txt
+
+num_files=$(ls -1 *.bam 2>/dev/null | wc -l)
+echo ""
+echo "Processed $num_files BAM files"
+echo "Result saved in bam? folder"
+```

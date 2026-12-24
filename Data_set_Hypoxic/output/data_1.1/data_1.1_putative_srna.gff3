@@ -1,0 +1,4 @@
+##gff-version 3
+##source-version rtracklayer 1.68.0
+##date 2026-11-30
+NC_008596.1	.	putative_sRNA	41675	42726	.	+	.	ID=putative_sRNA:p41675_42726;Name=panD;gbkey=Gene;upstream_feature=ID%3dgene-MSMEG_RS00090;gene_biotype=protein_coding;locus_tag=MSMEG_RS00100;old_locus_tag=MSMEG_0021;downstream_feature=ID%3dgene-MSMEG_RS00100;gene=panD;

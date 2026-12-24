@@ -1,0 +1,5 @@
+"Dataset","Threshold","Feature","Before","After","Removed","Percentage_retained"
+"2.1","Relaxed","UTR",4420,2120,2300,47.96
+"2.1","Relaxed","sRNA",3,3,0,100
+"2.2","Stringent","UTR",4409,2132,2277,48.36
+"2.2","Stringent","sRNA",11,11,0,100

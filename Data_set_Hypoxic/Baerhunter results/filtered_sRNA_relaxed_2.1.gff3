@@ -1,0 +1,4 @@
+##gff-version 3
+NC_008596.1	.	putative_sRNA	4475	4626	.	-	.	ID=putative_sRNA:m4475_4626;upstream_feature=m5222_5550;downstream_feature=m6986087_6986338;expression_flag=medium_expression_hit
+NC_008596.1	.	putative_sRNA	5222	5550	.	-	.	ID=putative_sRNA:m5222_5550;upstream_feature=m13404_13576;downstream_feature=m4475_4626;expression_flag=medium_expression_hit
+NC_008596.1	.	putative_sRNA	13404	13576	.	-	.	ID=putative_sRNA:m13404_13576;upstream_feature=ID=gene-MSMEG_RS00070;Name=MSMEG_RS00070;gbkey=Gene;gene_biotype=protein_coding;locus_tag=MSMEG_RS00070;old_locus_tag=MSMEG_0014;downstream_feature=m5222_5550;expression_flag=medium_expression_hit

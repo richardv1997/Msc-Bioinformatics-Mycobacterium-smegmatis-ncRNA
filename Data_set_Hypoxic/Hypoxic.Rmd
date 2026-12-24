@@ -1,0 +1,1292 @@
+---
+title: "Analysis of unannotated expressed regions in transcriptomic data from Mycobacterium smegmatis"
+author: "Richard"
+date: "2026-07-12"
+output: html_document
+---
+```{r setup, include=FALSE}
+library("Rsubread")
+library("Rsamtools")
+library("rtracklayer")
+library("ggplot2")
+
+# install and load the baerhunter package
+library("devtools")
+#install_github("irilenia/baerhunter")
+library("baerhunter")
+library("stringr")
+library("tools")
+```
+
+```{r preliminaries}
+# create a directory to hold the output files..
+if (!(dir.exists("./output/"))) { dir.create("./output/")
+}
+```
+
+```{r update_the_genome_annotation}
+
+#setwd("D:/Master/Project")
+#getwd()   
+
+# Call baerhunter's feature_file_editor()
+
+# All sRNA and UTR minimum length has been set at 25.
+
+# Dataset 1.1 (SRR8738339-40)
+# Relaxed Low 15 , High 54
+dir.create("output/data_1.1", recursive = TRUE, showWarnings = FALSE)
+feature_file_editor(bam_directory="Run_1",  
+                    original_annotation_file="genomic.gff",
+                    annot_file_dir = "Genome_baerhunter",
+                    output_file="output/data_1.1/data_1.1_msm.gff3", 
+                    original_sRNA_annotation="ncRNA", 
+                    low_coverage_cutoff=15, 
+                    high_coverage_cutoff=54, 
+                    min_sRNA_length=25, 
+                    min_UTR_length=25, 
+                    paired_end_data=TRUE, 
+                    strandedness="reversely_stranded")
+
+
+# Dataset 1.2 (SRR8738347-52)
+# Stringent Low 54 , High 71
+dir.create("output/data_1.2", recursive = TRUE, showWarnings = FALSE)
+feature_file_editor(bam_directory="Run_1",  
+                    original_annotation_file="genomic.gff",
+                    annot_file_dir = "Genome_baerhunter",
+                    output_file="output/data_1.2/data_1.2_msm.gff3", 
+                    original_sRNA_annotation="ncRNA", 
+                    low_coverage_cutoff=54 ,
+                    high_coverage_cutoff=71, 
+                    min_sRNA_length=25, 
+                    min_UTR_length=25, 
+                    paired_end_data=TRUE, 
+                    strandedness="reversely_stranded")
+
+
+
+
+# Dataset 2 (SRR8738347-SRR8738352)
+
+
+# data_2.1
+# Relaxed Low 15 , High 54
+dir.create("output/data_2.1", recursive = TRUE, showWarnings = FALSE)
+feature_file_editor(bam_directory="Run_2",  
+                    original_annotation_file="genomic.gff",
+                    annot_file_dir = "Genome_baerhunter",
+                    output_file="output/data_2.1/data_2.1_msm.gff3", 
+                    original_sRNA_annotation="ncRNA", 
+                    low_coverage_cutoff=15, 
+                    high_coverage_cutoff=54, 
+                    min_sRNA_length=25, 
+                    min_UTR_length=25, 
+                    paired_end_data=TRUE, 
+                    strandedness="reversely_stranded")
+
+# data_2.2
+# Stringent Low 54 , High 71
+dir.create("output/data_2.2", recursive = TRUE, showWarnings = FALSE)
+feature_file_editor(bam_directory="Run_2",  
+                    original_annotation_file="genomic.gff",
+                    annot_file_dir = "Genome_baerhunter",
+                    output_file="output/data_2.2/data_2.2_msm.gff3", 
+                    original_sRNA_annotation="ncRNA", 
+                    low_coverage_cutoff=54, 
+                    high_coverage_cutoff=71, 
+                    min_sRNA_length=25, 
+                    min_UTR_length=25, 
+                    paired_end_data=TRUE, 
+                    strandedness="reversely_stranded")
+
+
+
+```
+
+```{r count_reads_against_features}
+# Call count_features() function
+
+# Only for Dataset 1 
+count_features(
+    bam_dir = "Run_1",
+    annotation_dir = "output/data_1.1",
+    annotation_file = "data_1.1_msm.gff3",
+    output_dir = "output/data_1.1",
+    chromosome_alias_file = "Run_1/chromosome.txt",
+    GTF.featureType = c(
+        "gene",
+        "rRNA_gene",
+        "ncRNA_gene",
+        "putative_sRNA",
+        "putative_UTR"
+    ),
+    strandedness = "reversely_stranded",
+    is_paired_end = TRUE,
+    excl_rna = TRUE
+)
+
+# Dataset 1.2
+count_features(
+    bam_dir = "Run_1",
+    annotation_dir = "output/data_1.2",
+    annotation_file = "data_1.2_msm.gff3",
+    output_dir = "output/data_1.2",
+    chromosome_alias_file = "Run_1/chromosome.txt",
+    GTF.featureType = c(
+        "gene",
+        "rRNA_gene",
+        "ncRNA_gene",
+        "putative_sRNA",
+        "putative_UTR"
+    ),
+    strandedness = "reversely_stranded",
+    is_paired_end = TRUE,
+    excl_rna = TRUE
+)
+
+# Dataset 2.1
+#  Only for Low 10 , High 20
+count_features(
+    bam_dir = "Run_2",
+    annotation_dir = "output/data_2.1",
+    annotation_file = "data_2.1_msm.gff3",
+    output_dir = "output/data_2.1",
+    chromosome_alias_file = "Run_2/chromosome.txt",
+    GTF.featureType = c(
+        "gene",
+        "rRNA_gene",
+        "ncRNA_gene",
+        "putative_sRNA",
+        "putative_UTR"
+    ),
+    strandedness = "reversely_stranded",
+    is_paired_end = TRUE,
+    excl_rna = TRUE
+)
+
+
+# data_2.2
+# Coverage- Low 30 , High 50
+count_features(
+    bam_dir = "Run_2",
+    annotation_dir = "output/data_2.2",
+    annotation_file = "data_2.2_msm.gff3",
+    output_dir = "output/data_2.2",
+    chromosome_alias_file = "Run_2/chromosome.txt",
+    GTF.featureType = c(
+        "gene",
+        "rRNA_gene",
+        "ncRNA_gene",
+        "putative_sRNA",
+        "putative_UTR"
+    ),
+    strandedness = "reversely_stranded",
+    is_paired_end = TRUE,
+    excl_rna = TRUE)
+    
+
+```
+
+```{r filtering_by_expression}
+
+# Dataset 1
+
+dir_name   <- "output/data_2.1"
+base_name  <- "data_2.1"
+
+count_ids <- rownames(read.delim(
+  file.path(dir_name, "dataset_Counts.csv"),
+  row.names = 1, check.names = FALSE))
+
+gff_lines <- readLines(file.path(dir_name, paste0(base_name, "_msm.gff3")))
+keep <- grepl("^#", gff_lines) |
+  sapply(gff_lines, function(line) {
+    m <- regmatches(line, regexpr("ID=([^;]+)", line))
+    length(m) > 0 && sub("ID=", "", m) %in% count_ids
+  })
+writeLines(gff_lines[keep],
+           file.path(dir_name, paste0(base_name, "_msm_filtered.gff3")))
+
+
+# Calculate TPM values for putative features
+    
+tpm <- tpm_normalisation(
+  count_table = "output/data_1.1/dataset_Counts.csv",
+  complete_ann = "output/data_1.1/data_1.1_msm.gff3",
+  is_gff = TRUE,
+  excl_rna = TRUE,
+  output_file = "output/data_1.1/dataset_1.1_counts_TPM_1.csv"
+)
+
+
+# Flag features according to their TPM values
+tpm_flagging(
+  tpm_data ="output/data_1.1/dataset_1.1_counts_TPM_1.csv",
+  complete_annotation = "output/data_1.1/data_1.1_msm.gff3",
+  output_file = "output/data_1.1/flagged_msm_1.1.gff3"
+)
+
+# Filter features according to their flags
+tpm_flag_filtering(
+  flagged_annotation_file = "output/data_1.1/flagged_msm_1.1.gff3",
+  target_flag = "high_expression_hit",
+  target_features = c("putative_sRNA", "putative_UTR"),
+  output_file = "output/data_1.1/filtered_high_expression_sRNA_msm_1.1.gff3")
+
+# Dataset 1.2
+
+tpm <- tpm_normalisation(
+  count_table =  "output/data_1.2/dataset_Counts.csv",
+  complete_ann =  "output/data_1.2/data_1.2_msm.gff3",
+  is_gff = TRUE,
+  excl_rna = TRUE,
+  output_file =  "output/data_1.2/dataset1.2_counts_TPM_1.2.csv"
+)
+
+
+
+# Flag features according to their TPM values
+tpm_flagging(
+  tpm_data ="output/data_1.2/dataset1.2_counts_TPM_1.2.csv" ,
+  complete_annotation = "output/data_1.2/data_1.2_msm.gff3",
+  output_file = "output/data_1.2/flagged_msm_1.2.gff3"
+)
+
+# Filter features according to their flags
+tpm_flag_filtering(
+  flagged_annotation_file = "output/data_1.2/flagged_msm_1.2.gff3",
+  target_flag = "high_expression_hit",
+  target_features = c("putative_sRNA", "putative_UTR"),
+  output_file = "output/data_1.2/filtered_high_expression_sRNA_msm_1.2.gff3")
+
+
+### DATESET 2  ############################################################
+
+# Dataset 2.1
+# Calculate TPM values for putative features
+tpm <- tpm_normalisation(
+  count_table =  "output/data_2.1/dataset_Counts.csv",
+  complete_ann =  "output/data_2.1/data_2.1_msm.gff3",
+  is_gff = TRUE,
+  excl_rna = TRUE,
+  output_file =  "output/data_2.1/dataset_2.1_counts_TPM_2.1.csv"
+)
+
+
+
+# Flag features according to their TPM values
+tpm_flagging(
+  tpm_data ="output/data_2.1/dataset_2.1_counts_TPM_2.1.csv" ,
+  complete_annotation = "output/data_2.1/data_2.1_msm.gff3",
+  output_file = "output/data_2.1/flagged_msm_2.1.gff3"
+)
+
+# Filter features according to their flags
+tpm_flag_filtering(
+  flagged_annotation_file = "output/data_2.1/flagged_msm_2.1.gff3",
+  target_flag = "high_expression_hit",
+  target_features = c("putative_sRNA", "putative_UTR"),
+  output_file = "output/data_2.1/filtered_high_expression_sRNA_msm_2.1.gff3")
+
+# Dataset 2.2
+# Calculate TPM values for putative features
+tpm <- tpm_normalisation(
+  count_table =  "output/data_2.2/dataset_Counts.csv",
+  complete_ann =  "output/data_2.2/data_2.2_msm.gff3",
+  is_gff = TRUE,
+  excl_rna = TRUE,
+  output_file =  "output/data_2.2/dataset_2.2_counts_TPM_2.2.csv"
+)
+
+
+
+# Flag features according to their TPM values
+tpm_flagging(
+  tpm_data ="output/data_2.2/dataset_2.2_counts_TPM_2.2.csv", 
+  complete_annotation = "output/data_2.2/data_2.2_msm.gff3",
+  output_file = "output/data_2.2/flagged_msm_2.2.gff3"
+)
+
+# Filter features according to their flags
+tpm_flag_filtering(
+  flagged_annotation_file = "output/data_2.2/flagged_msm_2.2.gff3",
+  target_flag = "high_expression_hit",
+  target_features = c("putative_sRNA", "putative_UTR"),
+  output_file = "output/data_2.2/filtered_high_expression_sRNA_msm_2.2.gff3")
+
+
+```
+
+
+```{r differential_expression}
+# Call differential_expression() function
+
+# Dataset 1.1 & 1.2 - No differential expression done as all are the same condition 
+
+# Dataset
+
+# Dataset 2.1
+
+# Call differential_expression() function
+de.res2.1 <- differential_expression(
+  feature_count_file = "output/data_2.1/dataset_Counts.csv",
+  metadata_file =  "Run_2/conditions.txt",
+  cutoff_value = 10,
+  multiple_variables = FALSE,
+  main_condition = "condition",
+  output_file_name = "output/data_2.1/data_2.1_Counts_diff_expression.csv")
+
+
+# View summary of results
+summary(de.res2.1)
+
+# Order results by adjusted p-value (most significant first)
+resOrdered <- de.res2.1[order(de.res2.1$padj), ]
+
+# View differentially expressed annotated genes
+resOrdered[grep('gene', rownames(resOrdered)), ]
+
+# View differentially expressed putative features (sRNAs/UTRs)
+resOrdered[grep('putative', rownames(resOrdered)), ]
+
+
+
+# Count putative sRNAs
+n_sRNA <- sum(grepl("putative_sRNA", rownames(de.res2.1)))
+
+# Count putative UTRs
+n_UTR <- sum(grepl("putative_UTR", rownames(de.res2.1)))
+
+n_genes <- sum(grepl("^gene-", rownames(de.res2.1)))
+
+# Number that made it for differentital expression
+n_sRNA
+n_UTR
+n_genes
+# Count features with adjusted p-value < 0.05 (standard)
+sum(de.res2.1$padj < 0.05, na.rm = TRUE)
+
+sum(grepl("putative_sRNA", rownames(de.res2.1)) &
+    de.res2.1$padj < 0.05, na.rm = TRUE)
+
+# Significant UTRs
+sum(grepl("putative_UTR", rownames(de.res2.1)) &
+    de.res2.1$padj < 0.05, na.rm = TRUE)
+
+
+
+######################
+
+# Dataset 2.2
+
+# Call differential_expression() function
+de.res2.2 <- differential_expression(
+  feature_count_file = "output/data_2.2/dataset_Counts.csv",
+  metadata_file =  "Run_2/conditions.txt",
+  cutoff_value = 10,
+  multiple_variables = FALSE,
+  main_condition = "condition",
+  output_file_name = "output/data_2.2/data_2.2_Counts_diff_expression.csv")
+
+
+# View summary of results
+summary(de.res2.2)
+
+# Order results by adjusted p-value (most significant first)
+resOrdered <- de.res2.2[order(de.res2.2$padj), ]
+
+# View differentially expressed annotated genes
+resOrdered[grep('gene', rownames(resOrdered)), ]
+
+# View differentially expressed putative features (sRNAs/UTRs)
+resOrdered[grep('putative', rownames(resOrdered)), ]
+
+
+
+# Count putative sRNAs
+n_sRNA <- sum(grepl("putative_sRNA", rownames(de.res2.2)))
+
+# Count putative UTRs
+n_UTR <- sum(grepl("putative_UTR", rownames(de.res2.2)))
+n_genes <- sum(grepl("^gene-", rownames(de.res2.2)))
+
+
+# Number that made it for differentital expression
+n_sRNA
+n_UTR
+n_genes
+# Count features with adjusted p-value < 0.05 (standard)
+sum(de.res2.2$padj < 0.05, na.rm = TRUE)
+
+
+
+sum(grepl("putative_sRNA", rownames(de.res2.2)) &
+    de.res2.2$padj < 0.05, na.rm = TRUE)
+
+# Significant UTRs
+sum(grepl("putative_UTR", rownames(de.res2.2)) &
+    de.res2.2$padj < 0.05, na.rm = TRUE)
+
+summary(de.res2.1, alpha = 0.05)
+summary(de.res2.2, alpha = 0.05)
+######################
+
+
+```
+
+```{r Data Viewing}
+
+# Dataset 1.1 - No differential expression done as all are the same condition 
+
+
+dataset_1.1 <- import("output/data_1.1/data_1.1_msm.gff3")
+dataset_1.1_fil<-import("output/data_1.1/filtered_high_expression_sRNA_msm_1.1.gff3")
+# Extract
+utr_1.1 <- dataset_1.1[dataset_1.1$type == "putative_UTR"]
+srna_1.1 <- dataset_1.1[dataset_1.1$type == "putative_sRNA"]
+
+
+export(utr_1.1, "output/data_1.1/data_1.1_putative_UTRs.gff3")
+export(srna_1.1, "output/data_1.1/data_1.1_putative_srna.gff3")
+
+# Dataset 1.2 - No differential expression done as all are the same condition 
+
+dataset_1.2<-import("output/data_1.2/data_1.2_msm.gff3")
+
+
+# Extract
+utr_1.2 <- dataset_1.2[dataset_1.2$type == "putative_UTR"]
+srna_1.2 <- dataset_1.2[dataset_1.2$type == "putative_sRNA"]
+
+export(utr_1.2, "output/data_1.2/data_1.2_putative_UTRs.gff3")
+export(srna_1.2, "output/data_1.2/data_1.2_putative_srna.gff3")
+
+length(utr_1.1)
+length(srna_1.1)
+
+length(utr_1.2)
+length(srna_1.2)
+
+utr_dataset_1.1_fil <- dataset_1.1_fil[dataset_1.1_fil$type == "putative_UTR"]
+srna_dataset_1.1_fil <- dataset_1.1_fil[dataset_1.1_fil$type == "putative_sRNA"]
+
+# filtered
+length(utr_dataset_1.1_fil)
+length(srna_dataset_1.1_fil) 
+                       
+
+
+# Reading Gff3
+
+gff1.2 <- read.table(
+  "output/data_1.1/data_1.1_msm.gff3",
+  sep = "\t",
+  header = FALSE,
+  comment.char = "#",
+  quote = "",
+  stringsAsFactors = FALSE
+)
+
+colnames(gff1.2) <- c(
+  "seqid", "source", "type", "start", "end", "strand", "phase", "attributes"
+)
+
+# Create sequence length column
+gff1.2$length <- gff1.2$end - gff1.2$start + 1
+
+# View the data
+View(gff1.2)
+
+# Filter UTRs with length <= 500 bp
+utr_500 <- gff1.2[
+  grepl("UTR", gff1.2$type, ignore.case = TRUE) &
+  gff1.2$length <= 500,
+]
+
+# View filtered UTRs
+View(utr_500)
+nrow(utr_500)
+
+
+gff1.2 <- import("output/data_1.2/data_1.2_msm.gff3")
+
+# Count putative UTRs
+sum(gff$type == "putative_UTR")
+
+# Count putative sRNAs
+sum(gff$type == "putative_sRNA")
+
+
+```
+
+
+
+```{r setup, include=FALSE}
+
+# Investigate genome annotation
+
+
+
+
+# 1. Import genome annotation files
+
+read_gff <- function(file) {
+
+  gff <- read.table(
+    file,
+    sep = "\t",
+    header = FALSE,
+    comment.char = "#",
+    quote = "",
+    stringsAsFactors = FALSE
+  )
+
+  colnames(gff) <- c(
+    "seqid", "source", "type", "start", "end",
+    "score", "strand", "phase", "attributes"
+  )
+
+  # Extract complete feature ID
+  gff$ID <- sub(".*ID=([^;]+).*", "\\1", gff$attributes)
+
+  # Calculate feature length
+  gff$length <- gff$end - gff$start + 1
+
+  return(gff)
+}
+
+# Dataset 2.1 - Relaxed (Low 15, High 54)
+gff_2.1 <- read_gff(
+  "output/data_2.1/flagged_msm_2.1.gff3"
+)
+
+# Dataset 2.2 - Stringent (Low 43, High 58)
+gff_2.2 <- read_gff(
+  "output/data_2.2/flagged_msm_2.2.gff3"
+)
+
+
+
+# 2. Separate putative UTRs and sRNAs
+
+
+utr_all_2.1 <- subset(gff_2.1, type == "putative_UTR")
+srna_all_2.1 <- subset(gff_2.1, type == "putative_sRNA")
+
+utr_all_2.2 <- subset(gff_2.2, type == "putative_UTR")
+srna_all_2.2 <- subset(gff_2.2, type == "putative_sRNA")
+
+
+
+# 3. Apply length filter (<= 500 nt)
+
+utr_gff_2.1 <- subset(utr_all_2.1, length <= 500)
+srna_gff_2.1 <- subset(srna_all_2.1, length <= 500)
+
+utr_gff_2.2 <- subset(utr_all_2.2, length <= 500)
+srna_gff_2.2 <- subset(srna_all_2.2, length <= 500)
+
+
+
+# 4. Generate length filtering summary
+
+length_summary <- data.frame(
+
+  Dataset = c("2.1", "2.1", "2.2", "2.2"),
+
+  Threshold = c(
+    "Relaxed", "Relaxed",
+    "Stringent", "Stringent"
+  ),
+
+  Feature = c("UTR", "sRNA", "UTR", "sRNA"),
+
+  Before = c(
+    nrow(utr_all_2.1),
+    nrow(srna_all_2.1),
+    nrow(utr_all_2.2),
+    nrow(srna_all_2.2)
+  ),
+
+  After = c(
+    nrow(utr_gff_2.1),
+    nrow(srna_gff_2.1),
+    nrow(utr_gff_2.2),
+    nrow(srna_gff_2.2)
+  )
+)
+
+length_summary$Removed <- length_summary$Before -
+                          length_summary$After
+
+length_summary$Percentage_retained <- ifelse(
+  length_summary$Before > 0,
+  round(100 * length_summary$After /
+          length_summary$Before, 2),
+  NA
+)
+
+print(length_summary)
+View(length_summary)
+
+
+
+# 5. Descriptive statistics
+
+
+length_statistics <- function(df, dataset, feature, stage) {
+
+  x <- df$length
+
+  data.frame(
+    Dataset = dataset,
+    Feature = feature,
+    Stage = stage,
+    N = length(x),
+    Minimum = if (length(x) > 0) min(x) else NA,
+    Maximum = if (length(x) > 0) max(x) else NA,
+    Mean = if (length(x) > 0) mean(x) else NA,
+    Median = if (length(x) > 0) median(x) else NA,
+    SD = if (length(x) > 1) sd(x) else NA,
+    Q1 = if (length(x) > 0) quantile(x, 0.25) else NA,
+    Q3 = if (length(x) > 0) quantile(x, 0.75) else NA,
+    IQR = if (length(x) > 0) IQR(x) else NA
+  )
+}
+
+statistics_summary <- rbind(
+
+  length_statistics(utr_all_2.1, "2.1", "UTR", "Before"),
+  length_statistics(srna_all_2.1, "2.1", "sRNA", "Before"),
+  length_statistics(utr_all_2.2, "2.2", "UTR", "Before"),
+  length_statistics(srna_all_2.2, "2.2", "sRNA", "Before"),
+
+  length_statistics(utr_gff_2.1, "2.1", "UTR", "After"),
+  length_statistics(srna_gff_2.1, "2.1", "sRNA", "After"),
+  length_statistics(utr_gff_2.2, "2.2", "UTR", "After"),
+  length_statistics(srna_gff_2.2, "2.2", "sRNA", "After")
+)
+
+print(statistics_summary)
+View(statistics_summary)
+
+
+
+# 6. Combine feature length data for plotting
+
+
+length_data <- rbind(
+
+  data.frame(
+    Length = utr_all_2.1$length,
+    Dataset = rep("2.1 Relaxed", nrow(utr_all_2.1)),
+    Feature = rep("UTR", nrow(utr_all_2.1))
+  ),
+
+  data.frame(
+    Length = utr_all_2.2$length,
+    Dataset = rep("2.2 Stringent", nrow(utr_all_2.2)),
+    Feature = rep("UTR", nrow(utr_all_2.2))
+  ),
+
+  data.frame(
+    Length = srna_all_2.1$length,
+    Dataset = rep("2.1 Relaxed", nrow(srna_all_2.1)),
+    Feature = rep("sRNA", nrow(srna_all_2.1))
+  ),
+
+  data.frame(
+    Length = srna_all_2.2$length,
+    Dataset = rep("2.2 Stringent", nrow(srna_all_2.2)),
+    Feature = rep("sRNA", nrow(srna_all_2.2))
+  )
+)
+
+filtered_length_data <- subset(length_data, Length <= 500)
+
+
+
+# 7. Figure 1 - Boxplot before length filtering
+
+
+p1 <- ggplot(
+  length_data,
+  aes(x = Dataset, y = Length, fill = Dataset)
+) +
+
+  geom_boxplot(alpha = 0.8) +
+
+  scale_y_log10() +
+
+  geom_hline(
+    yintercept = 500,
+    colour = "red",
+    linetype = "dashed"
+  ) +
+
+  facet_wrap(~Feature) +
+
+  labs(
+    title = "Length distribution of predicted features",
+    subtitle = "Before length filtering",
+    x = "Coverage threshold setting",
+    y = "Feature length (nt, log10 scale)"
+  ) +
+
+  theme_bw(base_size = 12) +
+
+  theme(legend.position = "none")
+
+print(p1)
+
+
+
+# 8. Figure 2 - Boxplot after length filtering
+
+
+p2 <- ggplot(
+  filtered_length_data,
+  aes(x = Dataset, y = Length, fill = Dataset)
+) +
+
+  geom_boxplot(alpha = 0.8) +
+
+  facet_wrap(~Feature) +
+
+  labs(
+    title = "Length distribution of filtered features",
+    subtitle = "Features with length <= 500 nt",
+    x = "Coverage threshold setting",
+    y = "Feature length (nt)"
+  ) +
+
+  theme_bw(base_size = 12) +
+
+  theme(legend.position = "none")
+
+print(p2)
+
+
+
+# 9. Figure 3 - UTR length histogram
+
+
+p3 <- ggplot(
+  subset(filtered_length_data, Feature == "UTR"),
+  aes(x = Length, fill = Dataset)
+) +
+
+  geom_histogram(
+    binwidth = 25,
+    colour = "black",
+    alpha = 0.8
+  ) +
+
+  facet_wrap(~Dataset, ncol = 1) +
+
+  labs(
+    title = "Length distribution of filtered putative UTRs",
+    subtitle = "Features with length <= 500 nt",
+    x = "UTR length (nt)",
+    y = "Number of putative UTRs"
+  ) +
+
+  theme_bw(base_size = 12) +
+
+  theme(legend.position = "none")
+
+print(p3)
+
+
+
+# 10. Figure 4 - sRNA length histogram
+
+p4 <- ggplot(
+  subset(filtered_length_data, Feature == "sRNA"),
+  aes(x = Length, fill = Dataset)
+) +
+
+  geom_histogram(
+    binwidth = 25,
+    colour = "black",
+    alpha = 0.8
+  ) +
+
+  facet_wrap(~Dataset, ncol = 1) +
+
+  labs(
+    title = "Length distribution of filtered putative sRNAs",
+    subtitle = "Features with length <= 500 nt",
+    x = "sRNA length (nt)",
+    y = "Number of putative sRNAs"
+  ) +
+
+  theme_bw(base_size = 12) +
+
+  theme(legend.position = "none")
+
+print(p4)
+
+
+
+# 11. Figure 5 - Feature counts before and after filtering
+
+
+count_data <- rbind(
+
+  data.frame(
+    Dataset = length_summary$Dataset,
+    Feature = length_summary$Feature,
+    Stage = "Before filtering",
+    Count = length_summary$Before
+  ),
+
+  data.frame(
+    Dataset = length_summary$Dataset,
+    Feature = length_summary$Feature,
+    Stage = "After filtering",
+    Count = length_summary$After
+  )
+)
+
+count_data$Stage <- factor(
+  count_data$Stage,
+  levels = c("Before filtering", "After filtering")
+)
+
+p5 <- ggplot(
+  count_data,
+  aes(x = Dataset, y = Count, fill = Stage)
+) +
+
+  geom_col(position = position_dodge(width = 0.9)) +
+
+  geom_text(
+    aes(label = Count),
+    position = position_dodge(width = 0.9),
+    vjust = -0.5,
+    size = 3.5
+  ) +
+
+  facet_wrap(~Feature, scales = "free_y") +
+
+  scale_y_continuous(
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+
+  labs(
+    title = "Effect of length filtering on predicted features",
+    subtitle = "Maximum feature length of 500 nt",
+    x = "Dataset",
+    y = "Number of predicted features",
+    fill = "Filtering stage"
+  ) +
+
+  theme_bw(base_size = 12) +
+
+  theme(legend.position = "bottom")
+
+print(p5)
+
+
+
+# 12. Figure 6 - Percentage of retained features
+
+
+p6 <- ggplot(
+  length_summary,
+  aes(x = Dataset, y = Percentage_retained, fill = Feature)
+) +
+
+  geom_col(position = position_dodge(width = 0.9)) +
+
+  geom_text(
+    aes(label = paste0(Percentage_retained, "%")),
+    position = position_dodge(width = 0.9),
+    vjust = -0.5,
+    size = 3.5
+  ) +
+
+  scale_y_continuous(limits = c(0, 115)) +
+
+  labs(
+    title = "Percentage of features retained after filtering",
+    subtitle = "Maximum feature length of 500 nt",
+    x = "Dataset",
+    y = "Features retained (%)",
+    fill = "Feature type"
+  ) +
+
+  theme_bw(base_size = 12) +
+
+  theme(legend.position = "bottom")
+
+print(p6)
+
+
+
+# 13. Create output directories
+
+
+dir.create(
+  "Baerhunter results",
+  showWarnings = FALSE,
+  recursive = TRUE
+)
+
+dir.create(
+  "Baerhunter results/Figures",
+  showWarnings = FALSE,
+  recursive = TRUE
+)
+
+
+
+# 14. Export summary tables
+
+
+write.csv(
+  length_summary,
+  "Baerhunter results/Length_filtering_summary.csv",
+  row.names = FALSE
+)
+
+write.csv(
+  statistics_summary,
+  "Baerhunter results/Length_descriptive_statistics.csv",
+  row.names = FALSE
+)
+
+
+
+# 15. Export filtered GFF3 files (original 9 columns only)
+
+
+write_gff <- function(df, filename) {
+
+  cat("##gff-version 3\n", file = filename)
+
+  write.table(
+    df[, 1:9],
+    filename,
+    sep = "\t",
+    quote = FALSE,
+    row.names = FALSE,
+    col.names = FALSE,
+    append = TRUE
+  )
+}
+
+write_gff(
+  srna_gff_2.1,
+  "Baerhunter results/filtered_sRNA_relaxed_2.1.gff3"
+)
+
+write_gff(
+  utr_gff_2.1,
+  "Baerhunter results/filtered_UTR_relaxed_2.1.gff3"
+)
+
+write_gff(
+  srna_gff_2.2,
+  "Baerhunter results/filtered_sRNA_stringent_2.2.gff3"
+)
+
+write_gff(
+  utr_gff_2.2,
+  "Baerhunter results/filtered_UTR_stringent_2.2.gff3"
+)
+
+
+# 16. Save high-resolution figures (600 DPI)
+
+
+ggsave(
+  "Baerhunter results/Figures/01_Length_before_filtering.png",
+  p1, width = 10, height = 6, dpi = 600
+)
+
+ggsave(
+  "Baerhunter results/Figures/02_Length_after_filtering.png",
+  p2, width = 10, height = 6, dpi = 600
+)
+
+ggsave(
+  "Baerhunter results/Figures/03_UTR_length_histogram.png",
+  p3, width = 8, height = 8, dpi = 600
+)
+
+ggsave(
+  "Baerhunter results/Figures/04_sRNA_length_histogram.png",
+  p4, width = 8, height = 8, dpi = 600
+)
+
+ggsave(
+  "Baerhunter results/Figures/05_Feature_counts.png",
+  p5, width = 10, height = 6, dpi = 600
+)
+
+ggsave(
+  "Baerhunter results/Figures/06_Percentage_retained.png",
+  p6, width = 8, height = 6, dpi = 600
+)
+
+
+# 17. Display final results
+
+
+print(length_summary)
+print(statistics_summary)
+
+View(utr_gff_2.1)
+View(utr_gff_2.2)
+View(srna_gff_2.1)
+View(srna_gff_2.2)
+
+
+
+
+```
+
+
+
+ 
+
+```{r setup, include=FALSE}
+# Setting up Baerhunter
+```
+
+```{r setup, include=FALSE}
+if (!require("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install("Rsubread")
+```
+
+```{r setup, include=FALSE}
+
+install.packages("devtools")
+library(devtools)
+```
+
+```{r setup, include=FALSE}
+
+devtools::install_github("irilenia/baerhunter")
+```
+
+```{r setup, include=FALSE}
+
+devtools::install_github("irilenia/baerhunter", build = TRUE, build_opts = c("--no-resave-data", "--no-manual"), force=TRUE)
+```
+
+
+
+""
+# Rockhopper
+
+""
+
+```{r setup for parameter scout- 2, include=FALSE}
+# Turn Rockhopper transcript file into gff file .
+# This file was taken from baerhunter manuscript data
+
+# ("F:/Msc Bioinformatics/.Project/New")
+getwd()
+system("perl get_gff3_from_Rockhopper.pl")
+#list.files(".", recursive = TRUE, full.names = TRUE)
+
+# Run argurement
+system("perl get_gff3_from_Rockhopper.pl Rockhopper_results/NC_008596_transcripts.txt > Rockhopper_result.gff3")
+
+# 1. Run Perl and capture its output directly in R
+out <- system2(
+  "perl",
+  args   = "get_gff3_from_Rockhopper.pl",
+  stdout = TRUE,
+  stderr = TRUE
+)
+
+# 2. Keep only the GFF3 lines (drop the "Number of ..." summary)
+gff <- out[!grepl("^Number of", out) & nzchar(out)]
+
+# 3. Turn the tab-separated lines into a data frame
+gff_df <- read.delim(
+  text             = paste(gff, collapse = "\n"),
+  header           = FALSE,
+  comment.char     = "#",
+  sep              = "\t",
+  stringsAsFactors = FALSE
+)
+
+# 4. Name the 9 GFF3 columns
+colnames(gff_df) <- c("seqid", "source", "type", "start", "end",
+                      "score", "strand", "phase", "attributes")
+
+# 5. Write the CSV
+write.csv(gff_df, "Rockhopper_result.csv", row.names = FALSE)
+
+# 6. Confirm it worked
+file.exists("Rockhopper_result.csv")   # should be TRUE
+file.info("Rockhopper_result.csv")$size
+head(gff_df)
+
+#7 Create a column called length , to calculate the length 
+gff_df$length <- gff_df$end - gff_df$start + 1
+
+# Separate putative UTR
+utr_gff <- gff_df[
+  grepl("putative_UTR", gff_df$type, ignore.case = TRUE),
+]
+
+# Separate putative sRNAs
+srna_gff <- gff_df[
+  grepl("putative_sRNA", gff_df$type, ignore.case = TRUE),
+]
+
+# Filter putative ncRNA by less than or equal to 500nt
+srna_gff <- srna_gff[srna_gff$length <= 500, ]
+
+utr_gff <- utr_gff[utr_gff$length <= 500, ]
+
+
+# Work only on the rows we care about (UTR + CDS), keeping row order
+utr_cds <- gff_df[gff_df$type %in% c("putative_UTR", "CDS"), ]
+utr_cds <- utr_cds[order(utr_cds$start), ]
+
+# Add an empty column
+utr_cds$utr_position <- NA
+
+for (i in seq_len(nrow(utr_cds))) {
+  if (utr_cds$type[i] != "putative_UTR") next
+
+  strand <- utr_cds$strand[i]
+  utr_start <- utr_cds$start[i]
+  utr_end   <- utr_cds$end[i]
+
+  # Look at neighbouring rows on the same strand for a CDS
+  neighbours <- which(utr_cds$type == "CDS" & utr_cds$strand == strand)
+
+  # Find the closest CDS (by coordinate distance)
+  dists <- pmin(abs(utr_cds$start[neighbours] - utr_end),
+                abs(utr_cds$end[neighbours]   - utr_start))
+  closest <- neighbours[which.min(dists)]
+  cds_start <- utr_cds$start[closest]
+  cds_end   <- utr_cds$end[closest]
+
+  # Decide 5' or 3' based on strand and relative coordinates
+  if (strand == "+") {
+    utr_cds$utr_position[i] <- if (utr_end < cds_start) "5UTR" else "3UTR"
+  } else if (strand == "-") {
+    utr_cds$utr_position[i] <- if (utr_start > cds_end) "5UTR" else "3UTR"
+  }
+}
+
+# Quick check
+table(utr_cds$utr_position, useNA = "ifany")
+
+
+utr_cds$utr_type <- utr_cds$utr_position
+
+# Keep only the UTR rows (drops all the CDS rows with NA)
+utr_final <- utr_cds[utr_cds$type == "putative_UTR" & !is.na(utr_cds$utr_type), ]
+
+
+# Count rows of each data frame
+    # all features combined
+
+# Visualisation
+# Filter by size and position 
+# UTR 
+utr_cds$utr_type <- utr_cds$utr_position
+# sRNA
+nrow(srna_gff) 
+
+View(gff_df)
+View(utr_gff)
+View(utr_final)
+View(srna_gff)
+nrow(srna_gff)   # just putative_sRNA
+nrow(utr_gff)    # just putative_UTR
+
+
+# Save results
+
+write.table(utr_final, "Rockhopper_results/Final/Rockhopper_utr_results.txt",
+            sep = "\t", quote = FALSE, row.names = FALSE)
+
+
+
+write.table(srna_gff, "Rockhopper_results/Final/Rockhopper_srna_results.txt",
+            sep = "\t", quote = FALSE, row.names = FALSE)
+
+#
+# CHeck for reverse stand
+library(baerhunter)
+library(GenomicAlignments)
+library(GenomicRanges)
+library(IRanges)
+library(rtracklayer)
+
+bam_file <- "Run_1/SRR8738339.bam"
+
+gff <- import("Genome_baerhunter/genomic.gff")
+
+genes <- gff[gff$type == "gene"]
+
+pairs <- readGAlignmentPairs(
+    bam_file,
+    strandMode = 1
+)
+
+length(pairs)
+
+reads <- granges(first(pairs))
+
+# Same-strand overlaps
+same <- overlapsAny(
+    reads,
+    genes,
+    ignore.strand = FALSE
+)
+
+# Reverse read orientation
+reverse_reads <- reads
+
+strand(reverse_reads) <- ifelse(
+    as.character(strand(reads)) == "+",
+    "-",
+    "+"
+)
+
+# Opposite-strand overlaps
+opposite <- overlapsAny(
+    reverse_reads,
+    genes,
+    ignore.strand = FALSE
+)
+
+same_only <- sum(same & !opposite)
+opposite_only <- sum(opposite & !same)
+
+total <- same_only + opposite_only
+
+strandedness_results <- data.frame(
+    same_strand = same_only,
+    opposite_strand = opposite_only,
+    ambiguous = sum(same & opposite),
+    unassigned = sum(!same & !opposite),
+    forward_percentage = 100 * same_only / total,
+    reverse_percentage = 100 * opposite_only / total
+)
+
+print(strandedness_results)
+
+
+
+
+```
+
+```{r session information}
+sessionInfo()
+
+```

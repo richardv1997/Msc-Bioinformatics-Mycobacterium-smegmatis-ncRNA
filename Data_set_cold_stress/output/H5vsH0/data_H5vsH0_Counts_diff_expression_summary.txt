@@ -1,0 +1,11 @@
+
+out of 8589 with nonzero total read count
+adjusted p-value < 0.1
+LFC > 0 (up)       : 1592, 19%
+LFC < 0 (down)     : 1865, 22%
+outliers [1]       : 4, 0.047%
+low counts [2]     : 0, 0%
+(mean count < 6)
+[1] see 'cooksCutoff' argument of ?results
+[2] see 'independentFiltering' argument of ?results
+

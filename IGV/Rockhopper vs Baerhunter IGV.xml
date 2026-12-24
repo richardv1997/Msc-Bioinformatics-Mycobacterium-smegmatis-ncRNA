@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Session genome="H:\Master\Project\Genome_NC_008596.1 in rockhopper format\NC_008596.fna" locus="gi|118467340|ref|NC_008596.1|:0-6988209" version="8">
+    <Resources>
+        <Resource path="D:\Master\Project\Rockhopper_results\genomeBrowserFiles\NC_008596_ncRNAs.wig" type="wig"/>
+        <Resource path="D:\Master\Project\Rockhopper_results\genomeBrowserFiles\NC_008596_UTRs.wig" type="wig"/>
+        <Resource path="D:\Master\Project\Rockhopper_results\genomeBrowserFiles\NC_008596_diffExpressedGenes.wig" type="wig"/>
+        <Resource path="H:\Master\Project\output\data_2.1\data_2.1_msm.gff3" type="gff3"/>
+        <Resource path="D:\Master\Project\Baerhunter results\filtered_sRNA_relaxed_2.1.gff3" type="gff3"/>
+        <Resource path="D:\Master\Project\Baerhunter results\filtered_UTR_stringent_2.2.gff3" type="gff3"/>
+        <Resource path="D:\Master\Project\Baerhunter results\filtered_UTR_relaxed_2.1.gff3" type="gff3"/>
+        <Resource path="D:\Master\Project\Baerhunter results\filtered_sRNA_stringent_2.2.gff3" type="gff3"/>
+    </Resources>
+    <Panel height="475" name="DataPanel" width="1901">
+        <Track altColor="0,255,0" attributeKey="Novel RNAs" autoScale="false" clazz="org.broad.igv.track.DataSourceTrack" color="0,255,0" colorScale="ContinuousColorScale;0.0;-1.0;0.0;1.0;0,255,0;255,255,255;0,255,0" fontSize="10" id="D:\Master\Project\Rockhopper_results\genomeBrowserFiles\NC_008596_ncRNAs.wig" name="Rockhopper Novel RNAs" renderer="BAR_CHART" visible="true" windowFunction="mean">
+            <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="1.0" minimum="-1.0" type="LINEAR"/>
+        </Track>
+        <Track altColor="255,0,255" attributeKey="UTRs" autoScale="false" clazz="org.broad.igv.track.DataSourceTrack" color="255,0,255" colorScale="ContinuousColorScale;0.0;-1.0;0.0;1.0;255,0,255;255,255,255;255,0,255" fontSize="10" id="D:\Master\Project\Rockhopper_results\genomeBrowserFiles\NC_008596_UTRs.wig" name="Rockhopper Novel RNAs UTRs" renderer="BAR_CHART" visible="true" windowFunction="mean">
+            <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="1.0" minimum="-1.0" type="LINEAR"/>
+        </Track>
+        <Track altColor="0,255,0" attributeKey="Differentially expressed genes" autoScale="false" clazz="org.broad.igv.track.DataSourceTrack" color="0,255,0" colorScale="ContinuousColorScale;0.0;-10.0;0.0;10.0;0,255,0;255,255,255;0,255,0" fontSize="10" id="D:\Master\Project\Rockhopper_results\genomeBrowserFiles\NC_008596_diffExpressedGenes.wig" name="Differentially expressed genes" renderer="BAR_CHART" visible="true" windowFunction="mean">
+            <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="10.0" minimum="-10.0" type="LINEAR"/>
+        </Track>
+    </Panel>
+    <Panel height="314" name="FeaturePanel" width="1901">
+        <Track attributeKey="Reference sequence" clazz="org.broad.igv.track.SequenceTrack" fontSize="10" id="Reference sequence" name="Reference sequence" sequenceTranslationStrandValue="+" shouldShowTranslation="false" visible="true"/>
+        <Track attributeKey="data_2.1_msm.gff3" clazz="org.broad.igv.track.FeatureTrack" fontSize="10" groupByStrand="false" id="H:\Master\Project\output\data_2.1\data_2.1_msm.gff3" name="data_2.1_msm.gff3" visible="true"/>
+        <Track attributeKey="filtered_sRNA_relaxed_2.1.gff3" clazz="org.broad.igv.track.FeatureTrack" color="102,255,51" fontSize="10" groupByStrand="false" id="D:\Master\Project\Baerhunter results\filtered_sRNA_relaxed_2.1.gff3" name="Relaxed 2.1 sRNA" visible="true"/>
+        <Track attributeKey="filtered_sRNA_stringent_2.2.gff3" clazz="org.broad.igv.track.FeatureTrack" color="51,204,0" fontSize="10" groupByStrand="false" id="D:\Master\Project\Baerhunter results\filtered_sRNA_stringent_2.2.gff3" name="Stringent 2.2 sRNA" visible="true"/>
+        <Track attributeKey="filtered_UTR_relaxed_2.1.gff3" clazz="org.broad.igv.track.FeatureTrack" color="255,51,51" fontSize="10" groupByStrand="false" id="D:\Master\Project\Baerhunter results\filtered_UTR_relaxed_2.1.gff3" name="Relaxed UTR 2.1" visible="true"/>
+        <Track attributeKey="filtered_UTR_stringent_2.2.gff3" clazz="org.broad.igv.track.FeatureTrack" color="255,102,102" fontSize="10" groupByStrand="false" id="D:\Master\Project\Baerhunter results\filtered_UTR_stringent_2.2.gff3" name="Stringent 2.2 UTR" visible="true"/>
+    </Panel>
+    <PanelLayout dividerFractions="0.5992462311557789"/>
+    <HiddenAttributes>
+        <Attribute name="DATA FILE"/>
+        <Attribute name="DATA TYPE"/>
+        <Attribute name="NAME"/>
+    </HiddenAttributes>
+</Session>

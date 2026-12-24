@@ -1,0 +1,15 @@
+"Status"	"SRR24658670"	"SRR24658671"	"SRR24658672"	"SRR24658679"	"SRR24658680"	"SRR24658681"
+"1"	"Assigned"	6406166	6986797	6773266	8805098	7742425	5173432
+"2"	"Unassigned_Unmapped"	25916	16029	12564	12902	9503	6979
+"3"	"Unassigned_Read_Type"	0	0	0	0	0	0
+"4"	"Unassigned_Singleton"	0	0	0	0	0	0
+"5"	"Unassigned_MappingQuality"	0	0	0	0	0	0
+"6"	"Unassigned_Chimera"	0	0	0	0	0	0
+"7"	"Unassigned_FragmentLength"	0	0	0	0	0	0
+"8"	"Unassigned_Duplicate"	0	0	0	0	0	0
+"9"	"Unassigned_MultiMapping"	0	0	0	0	0	0
+"10"	"Unassigned_Secondary"	0	0	0	0	0	0
+"11"	"Unassigned_NonSplit"	0	0	0	0	0	0
+"12"	"Unassigned_NoFeatures"	1252	1740	1821	1801	2257	1436
+"13"	"Unassigned_Overlapping_Length"	0	0	0	0	0	0
+"14"	"Unassigned_Ambiguity"	0	0	0	0	0	0

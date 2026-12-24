@@ -1,0 +1,9 @@
+"Condition","Feature","Before","After","Removed","Percentage_retained"
+"H24vsH0","UTR",4402,2126,2276,48.3
+"H24vsH0","sRNA",0,0,0,NA
+"H24vsH0_stin","UTR",4355,2128,2227,48.86
+"H24vsH0_stin","sRNA",4,3,1,75
+"H5vsH2","UTR",4291,2102,2189,48.99
+"H5vsH2","sRNA",7,7,0,100
+"H5vsH0","UTR",4402,2126,2276,48.3
+"H5vsH0","sRNA",0,0,0,NA

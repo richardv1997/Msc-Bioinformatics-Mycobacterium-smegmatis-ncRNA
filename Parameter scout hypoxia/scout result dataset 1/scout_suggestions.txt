@@ -1,0 +1,13 @@
+Possible Cutoff Parameters
+
+Relaxed (Median/P75):
+low_coverage_cutoff  = 13
+high_coverage_cutoff = 43
+
+Stringent (P75/P80):
+low_coverage_cutoff  = 43
+high_coverage_cutoff = 58
+
+You will need to edit feature_file_editor() as Parameter Scout does not set them for you.
+
+Other coverage cutoffs may suit your data better; however, try these first.

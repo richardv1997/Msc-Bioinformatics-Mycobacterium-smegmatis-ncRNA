@@ -1,0 +1,62 @@
+---
+title: "Parameter scout"
+author: "Richard"
+date: "2026-10-06"
+output: html_document
+---
+
+
+```{r setup, include=FALSE}
+setwd("D:/Master/Project/Parameter scout")
+getwd()    # check it worked
+```
+
+
+
+```{r Check if files exist}
+need <- c("S4Vectors", "IRanges", "GenomicRanges", "GenomicAlignments",
+          "Rsamtools", "ggplot2")
+need <- c(need,
+          if (requireNamespace("Seqinfo", quietly = TRUE)) "Seqinfo"
+          else "GenomeInfoDb")
+missing <- need[!vapply(need, requireNamespace, logical(1), quietly = TRUE)]
+cat("R", format(getRversion()), "\n")
+if (length(missing)) cat("MISSING:", paste(missing, collapse = ", "), "\n") else
+  cat("All packages found.\n")
+```
+
+```{r Load files}
+suppressPackageStartupMessages({
+  library(S4Vectors)
+  library(IRanges)
+  library(GenomicRanges)
+  library(GenomicAlignments)
+  library(Rsamtools)
+  if (requireNamespace("Seqinfo", quietly = TRUE)) library(Seqinfo) else
+    library(GenomeInfoDb)
+  library(ggplot2)
+  library(grid)
+})
+
+source("count_features.R")           # supplies .resolve_gff_cache()
+source("feature_file_editor.R")      # supplies major_features()
+source("parameter_scout.R")
+```
+
+```{r setup, include=FALSE}
+scout <- parameter_scout(
+  annotation_file          = "genomic.gff",
+  original_sRNA_annotation = "unknown",
+  paired_end_data          = TRUE,                   # FALSE for single-end
+  strandedness             = "stranded")   # or "stranded"
+
+```
+
+
+
+
+
+
+
+
+

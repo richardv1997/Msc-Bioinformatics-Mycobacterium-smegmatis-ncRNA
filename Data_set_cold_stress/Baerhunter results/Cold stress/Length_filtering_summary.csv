@@ -1,0 +1,9 @@
+"Dataset","Comparison","Threshold","Feature","Before","After","Removed","Percentage_retained"
+"1","H24vsH0","Relaxed","UTR",4402,2126,2276,48.3
+"1","H24vsH0","Relaxed","sRNA",0,0,0,NA
+"1.1","H24vsH0","Stringent","UTR",4355,2128,2227,48.86
+"1.1","H24vsH0","Stringent","sRNA",4,3,1,75
+"2","H5vsH2","H5vsH2","UTR",52,51,1,98.08
+"2","H5vsH2","H5vsH2","sRNA",0,0,0,NA
+"3","H5vsH0","H5vsH0","UTR",4402,2126,2276,48.3
+"3","H5vsH0","H5vsH0","sRNA",0,0,0,NA

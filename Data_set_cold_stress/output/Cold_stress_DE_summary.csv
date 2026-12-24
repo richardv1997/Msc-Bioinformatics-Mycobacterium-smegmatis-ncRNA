@@ -1,0 +1,4 @@
+"Comparison","Total_features","Nonzero_features","Significant","Upregulated","Downregulated","Significant_UTR","Significant_sRNA","Significant_genes","Other_significant_features","UTR_percentage","sRNA_percentage","Independent_filtering","Filtering_percentage","Potential_outliers","Zero_count_features"
+"H24vsH0",8769,8769,2538,1277,1261,769,0,1765,4,30.3,0,0,0,6,0
+"H5vsH0",8589,8589,2847,1293,1554,805,0,2035,7,28.28,0,0,0,4,0
+"H5vsH2",8445,8445,1651,846,805,425,2,1223,1,25.74,0.12,0,0,1,0
